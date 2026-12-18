@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js?v=7';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js?v=7';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js?v=7';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js?v=8';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js?v=8';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js?v=8';
 
 /* ============================================================
    Data & helpers
@@ -835,7 +835,9 @@ function fitCamera(object) {
   const halfFov = THREE.MathUtils.degToRad(camera.fov * 0.5);
   const aspect = camera.aspect || 1;
   const halfMin = Math.min(halfFov, Math.atan(Math.tan(halfFov) * aspect));
-  const dist = (radius / Math.sin(halfMin)) * 1.2;
+  // Extra pull-back keeps the whole part comfortably in frame, clear of the
+  // in-stage info dock and toolbar at every viewport size.
+  const dist = (radius / Math.sin(halfMin)) * 1.5;
   const dir = VIEW_DIRS.iso.clone();
   camera.position.copy(center).addScaledVector(dir, dist);
   camera.near = Math.max(dist / 250, 0.0005);

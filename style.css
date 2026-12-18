@@ -721,6 +721,15 @@ button.meta-chip:hover svg{color:var(--accent-text)}
   .title-en{display:none}
   .search-wrap{gap:6px;padding:0 10px 0 8px}
 }
+/* Compact laptop viewports (e.g. 1280x600 CSS px at 150% OS scaling):
+   scale the desktop UI back so the studio breathes like on a larger screen. */
+@media (min-width:1041px) and (max-height:760px){
+  .app{
+    zoom:.84;
+    width:119.05vw;
+    height:119.05dvh;
+  }
+}
 @media (max-height:820px) and (min-width:761px){
   .download-dock{padding:5px 5px;gap:0}
   .cap-title{padding:0 0 3px;gap:3px}
