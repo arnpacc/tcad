@@ -91,6 +91,143 @@ def emit_instance(
             lines.append(f"{out_name} = {expr}{tx}")
 
 
+def _emit_slotted_duct_with_cover(
+    lines: list[str],
+    name: str,
+    length: float,
+    width: float,
+    depth: float,
+    wall: float,
+    slot_w: float,
+    slot_pitch: float,
+    x: float,
+    y_back: float,
+    z: float,
+    vertical: bool = False,
+    miter_start: int = 0,
+    miter_end: int = 0,
+    cover_offset_z: float = 0.0,
+) -> None:
+    """Emit a real operator-facing slotted wire duct (open toward -Y) with optional 45-deg miter cuts and snap-on cover.
+
+    Local frame before orientation:
+      X: along duct length [-length/2 .. +length/2]
+      Y: across duct width [-width/2 .. +width/2]
+      Z: depth from mounting plate back (0) toward operator (+depth)
+    Rotating by rot(90, 0, 0) maps +Z -> -Y (facing operator!).
+    Rotating by rot(90, 0, 0) | rot(0, 90, 0) maps local X -> Z (vertical duct), +Z -> -Y.
+    """
+    half_l = length / 2.0
+    half_w = width / 2.0
+    wall_y = half_w - wall / 2.0
+    slot_d = depth - wall * 1.9
+    slot_z = wall + slot_d / 2.0
+
+    # Base + two side walls (U-channel)
+    expr = (
+        f"box({length:g}, {width:g}, {wall:g}, z0=0)"
+        f" | add(box({length:g}, {wall:g}, {depth:g}, z0=0), at=(0, {-wall_y:g}, 0))"
+        f" | add(box({length:g}, {wall:g}, {depth:g}, z0=0), at=(0, {wall_y:g}, 0))"
+    )
+
+    # Wiring slots along both side walls
+    slots = []
+    pos = -half_l + slot_pitch * 0.75
+    end_limit = half_l - slot_pitch * 0.75
+    while pos <= end_limit + 1e-6:
+        slots.append(f"box({slot_w:g}, {wall + 3.0:g}, {slot_d + 2.0:g}, at=({pos:g}, {-wall_y:g}, {slot_z:g}))")
+        slots.append(f"box({slot_w:g}, {wall + 3.0:g}, {slot_d + 2.0:g}, at=({pos:g}, {wall_y:g}, {slot_z:g}))")
+        pos += slot_pitch
+    if slots:
+        expr += f" | cut([{', '.join(slots)}])"
+
+    # 45-degree miter cuts at ends (فارسی-بر)
+    big = width * 2.5
+    if miter_start != 0:
+        # miter_start = +1 cuts plane x = -half_l + y*slope; rotate a big cutter around Z by ±45 deg
+        ang = 45 if miter_start > 0 else -45
+        expr += f" | cut(box({big:g}, {big:g}, {depth + 20:g}, at=({-big/2:g}, 0, {depth/2:g})) | rot(0, 0, {ang}) | move({-half_l:g}, 0, 0))"
+    if miter_end != 0:
+        ang = -45 if miter_end > 0 else 45
+        expr += f" | cut(box({big:g}, {big:g}, {depth + 20:g}, at=({big/2:g}, 0, {depth/2:g})) | rot(0, 0, {ang}) | move({half_l:g}, 0, 0))"
+
+    # Snap-on cover matching 455_panel_duct_cover profile in the SAME local frame as the duct:
+    # X = length, Y = width, Z = depth..depth+cov_h (snaps straight onto operator-facing front!)
+    cov_h = 3.2
+    cov_expr = (
+        f"box({length:g}, {width:g}, {cov_h:g}, at=(0, 0, {depth + cov_h/2 - 0.2:g}))"
+        f" | add(box({length:g}, {wall:g}, 4.0, at=(0, {-wall_y:g}, {depth - 2.0:g})))"
+        f" | add(box({length:g}, {wall:g}, 4.0, at=(0, {wall_y:g}, {depth - 2.0:g})))"
+    )
+    if miter_start != 0:
+        ang = 45 if miter_start > 0 else -45
+        cov_expr += f" | cut(box({big:g}, {big:g}, 30, at=({-big/2:g}, 0, {depth:g})) | rot(0, 0, {ang}) | move({-half_l:g}, 0, 0))"
+    if miter_end != 0:
+        ang = -45 if miter_end > 0 else 45
+        cov_expr += f" | cut(box({big:g}, {big:g}, 30, at=({big/2:g}, 0, {depth:g})) | rot(0, 0, {ang}) | move({half_l:g}, 0, 0))"
+
+    # Orient so open front (+Z local) faces operator (-Y world)
+    if vertical:
+        # rot(90,0,0) sends +Z->-Y, then rot(0,90,0) rotates length along Z
+        tx = f" | rot(90, 0, 0) | rot(0, 90, 0) | move({x:g}, {y_back:g}, {z:g})"
+    else:
+        tx = f" | rot(90, 0, 0) | move({x:g}, {y_back:g}, {z:g})"
+
+    lines.append(f'{name} = {expr}{tx}\n  | mat("grey_plastic", color=(0.68,0.71,0.73), metallic=0.0, roughness=0.52)')
+    lines.append(f'{name}_cover = {cov_expr}{tx}\n  | mat("duct_cover_grey", color=(0.56,0.60,0.63), metallic=0.0, roughness=0.45)')
+
+
+def emit_duct_frame(
+    lines: list[str],
+    prefix: str,
+    x_left: float,
+    x_right: float,
+    z_bot: float,
+    z_top: float,
+    y_back: float,
+    width: float,
+    depth: float,
+    wall: float,
+    slot_w: float,
+    slot_pitch: float,
+    cross_zs: list[float],
+) -> None:
+    """Emit a connected miter-cut perimeter wire duct frame + horizontal cross ducts with snap-on covers."""
+    lines.append(f"# --- {prefix} operator-facing mitered wire duct frame with covers ---")
+    outer_w = (x_right - x_left) + width
+    outer_h = (z_top - z_bot) + width
+    cx = (x_left + x_right) / 2.0
+    cz = (z_bot + z_top) / 2.0
+
+    # Top horizontal (mitered 45° at both ends)
+    _emit_slotted_duct_with_cover(
+        lines, f"{prefix}_top", outer_w, width, depth, wall, slot_w, slot_pitch,
+        cx, y_back, z_top, vertical=False, miter_start=1, miter_end=1,
+    )
+    # Bottom horizontal (mitered 45° at both ends)
+    _emit_slotted_duct_with_cover(
+        lines, f"{prefix}_bot", outer_w, width, depth, wall, slot_w, slot_pitch,
+        cx, y_back, z_bot, vertical=False, miter_start=-1, miter_end=-1,
+    )
+    # Left vertical (mitered 45° at both ends)
+    _emit_slotted_duct_with_cover(
+        lines, f"{prefix}_left", outer_h, width, depth, wall, slot_w, slot_pitch,
+        x_left, y_back, cz, vertical=True, miter_start=1, miter_end=-1,
+    )
+    # Right vertical (mitered 45° at both ends)
+    _emit_slotted_duct_with_cover(
+        lines, f"{prefix}_right", outer_h, width, depth, wall, slot_w, slot_pitch,
+        x_right, y_back, cz, vertical=True, miter_start=-1, miter_end=1,
+    )
+    # Inner horizontal cross-bars joining flush into Left & Right vertical ducts
+    inner_w = (x_right - x_left) - width
+    for idx, cz_row in enumerate(cross_zs):
+        _emit_slotted_duct_with_cover(
+            lines, f"{prefix}_mid_{idx}", inner_w, width, depth, wall, slot_w, slot_pitch,
+            cx, y_back, cz_row, vertical=False, miter_start=0, miter_end=0,
+        )
+
+
 def build_610() -> str:
     lines = ['units("mm")']
     # Enclosure: 394_panel_enclosure_500x600 (centered X=0, back near Y=-110, open front +Y, door open 105 deg)
@@ -127,9 +264,13 @@ def build_610() -> str:
     # Neutral/Earth bar centered on the bottom floor of the enclosure (fits cleanly inside 500mm width)
     emit_instance(lines, "n_bar", "417_panel_neutral_earth_bar_12way", move=(0, 10, 5))
 
-    # Wire ducts (short horizontal runs)
-    emit_instance(lines, "duct_top", "382_elec_wire_duct_25x40x300", move=(0, 70, 540))
-    emit_instance(lines, "duct_mid", "382_elec_wire_duct_25x40x300", move=(0, 70, 380))
+    # Connected operator-facing mitered wire duct frame + cross duct with snap-on covers (plate front y=67)
+    emit_duct_frame(
+        lines, "duct",
+        x_left=-182, x_right=182, z_bot=92, z_top=532, y_back=67,
+        width=25, depth=40, wall=3.2, slot_w=4.5, slot_pitch=12.0,
+        cross_zs=[390],
+    )
 
     # Simple missing parts: main feeding wires
     lines.append("# --- wires (no standalone model in library) ---")
@@ -178,9 +319,13 @@ def build_611() -> str:
     emit_instance(lines, "n_bar", "418_panel_neutral_earth_bar_24way", move=(-100, 102, 130))
     emit_instance(lines, "e_bar", "418_panel_neutral_earth_bar_24way", move=(100, 102, 130))
 
-    # Wire ducts
-    emit_instance(lines, "duct_top", "380_elec_wire_duct_40x40x500", move=(0, 98, 635))
-    emit_instance(lines, "duct_mid", "380_elec_wire_duct_40x40x500", move=(0, 98, 355))
+    # Connected operator-facing mitered wire duct frame + cross ducts with snap-on covers (plate front y=104)
+    emit_duct_frame(
+        lines, "duct",
+        x_left=-272, x_right=272, z_bot=132, z_top=868, y_back=104,
+        width=36, depth=40, wall=3.5, slot_w=4.5, slot_pitch=12.0,
+        cross_zs=[640, 360],
+    )
 
     # Simple missing parts: wires
     lines.append("# --- wires (no standalone model in library) ---")
