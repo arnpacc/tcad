@@ -1,0 +1,92 @@
+OK [6.28ms] parts=45 unit=mm
+- backplate: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=5779968.000 bbox=[-284.00,82.00,26.00]..[284.00,94.00,874.00] size=[568.00,12.00,848.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- contactor: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=462000.000 bbox=[22.00,-6.00,720.00]..[88.00,64.00,820.00] size=[66.00,70.00,100.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- din_rail_low: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=218400.000 bbox=[-260.00,66.00,195.00]..[260.00,80.00,225.00] size=[520.00,14.00,30.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- din_rail_mid: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=218400.000 bbox=[-260.00,66.00,505.00]..[260.00,80.00,535.00] size=[520.00,14.00,30.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- din_rail_top: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=218400.000 bbox=[-260.00,66.00,755.00]..[260.00,80.00,785.00] size=[520.00,14.00,30.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- duct_mid: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=216000.000 bbox=[-250.00,56.00,321.00]..[250.00,80.00,339.00] size=[500.00,24.00,18.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- duct_upper: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=216000.000 bbox=[-250.00,56.00,626.00]..[250.00,80.00,644.00] size=[500.00,24.00,18.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- earth_bar: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=63360.000 bbox=[-220.00,68.00,136.00]..[220.00,80.00,148.00] size=[440.00,12.00,12.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- enclosure: V=16 F=28 WT=ok NM=0 B=0 g=0 vol=16417856.000 bbox=[-310.00,-110.00,0.00]..[310.00,110.00,900.00] size=[620.00,220.00,900.00]
+  tags: back(4) bottom(4) front(8) left(4) right(4) top(4)
+- mccb_body: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=756000.000 bbox=[-240.00,-6.00,710.00]..[-150.00,64.00,830.00] size=[90.00,70.00,120.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- mccb_handle: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=12096.000 bbox=[-209.00,-20.00,752.00]..[-181.00,-8.00,788.00] size=[28.00,12.00,36.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- neutral_bar: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=63360.000 bbox=[-220.00,68.00,155.00]..[220.00,80.00,167.00] size=[440.00,12.00,12.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- overload_relay: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=406000.000 bbox=[96.00,-6.00,720.00]..[154.00,64.00,820.00] size=[58.00,70.00,100.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- reactor: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=574000.000 bbox=[-21.00,-6.00,470.00]..[61.00,64.00,570.00] size=[82.00,70.00,100.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- reactor_coil: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=14000.000 bbox=[-5.00,-18.00,506.00]..[45.00,-8.00,534.00] size=[50.00,10.00,28.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- relay_0: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=229320.000 bbox=[-256.00,-6.00,481.00]..[-214.00,64.00,559.00] size=[42.00,70.00,78.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- relay_1: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=229320.000 bbox=[-206.00,-6.00,481.00]..[-164.00,64.00,559.00] size=[42.00,70.00,78.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- relay_2: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=229320.000 bbox=[-156.00,-6.00,481.00]..[-114.00,64.00,559.00] size=[42.00,70.00,78.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- relay_3: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=251160.000 bbox=[-108.00,-6.00,481.00]..[-62.00,64.00,559.00] size=[46.00,70.00,78.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- smps: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=490000.000 bbox=[185.00,-6.00,720.00]..[255.00,64.00,820.00] size=[70.00,70.00,100.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- terminal_0: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=35880.000 bbox=[-223.00,34.00,187.00]..[-197.00,64.00,233.00] size=[26.00,30.00,46.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- terminal_1: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=35880.000 bbox=[-195.00,34.00,187.00]..[-169.00,64.00,233.00] size=[26.00,30.00,46.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- terminal_10: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=35880.000 bbox=[57.00,34.00,187.00]..[83.00,64.00,233.00] size=[26.00,30.00,46.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- terminal_11: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=35880.000 bbox=[85.00,34.00,187.00]..[111.00,64.00,233.00] size=[26.00,30.00,46.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- terminal_12: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=35880.000 bbox=[113.00,34.00,187.00]..[139.00,64.00,233.00] size=[26.00,30.00,46.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- terminal_13: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=35880.000 bbox=[141.00,34.00,187.00]..[167.00,64.00,233.00] size=[26.00,30.00,46.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- terminal_14: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=35880.000 bbox=[169.00,34.00,187.00]..[195.00,64.00,233.00] size=[26.00,30.00,46.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- terminal_15: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=35880.000 bbox=[197.00,34.00,187.00]..[223.00,64.00,233.00] size=[26.00,30.00,46.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- terminal_2: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=35880.000 bbox=[-167.00,34.00,187.00]..[-141.00,64.00,233.00] size=[26.00,30.00,46.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- terminal_3: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=35880.000 bbox=[-139.00,34.00,187.00]..[-113.00,64.00,233.00] size=[26.00,30.00,46.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- terminal_4: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=35880.000 bbox=[-111.00,34.00,187.00]..[-85.00,64.00,233.00] size=[26.00,30.00,46.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- terminal_5: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=35880.000 bbox=[-83.00,34.00,187.00]..[-57.00,64.00,233.00] size=[26.00,30.00,46.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- terminal_6: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=35880.000 bbox=[-55.00,34.00,187.00]..[-29.00,64.00,233.00] size=[26.00,30.00,46.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- terminal_7: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=35880.000 bbox=[-27.00,34.00,187.00]..[-1.00,64.00,233.00] size=[26.00,30.00,46.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- terminal_8: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=35880.000 bbox=[1.00,34.00,187.00]..[27.00,64.00,233.00] size=[26.00,30.00,46.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- terminal_9: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=35880.000 bbox=[29.00,34.00,187.00]..[55.00,64.00,233.00] size=[26.00,30.00,46.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- transformer: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=644000.000 bbox=[104.00,-6.00,470.00]..[196.00,64.00,570.00] size=[92.00,70.00,100.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- transformer_label: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=6864.000 bbox=[128.00,-14.00,527.00]..[172.00,-8.00,553.00] size=[44.00,6.00,26.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- vfd_body: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1372000.000 bbox=[-140.00,-6.00,700.00]..[0.00,64.00,840.00] size=[140.00,70.00,140.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- vfd_display: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=34944.000 bbox=[-112.00,-16.00,764.00]..[-28.00,-8.00,816.00] size=[84.00,8.00,52.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- vfd_keypad: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1944.000 bbox=[-114.00,-14.00,721.00]..[-96.00,-8.00,739.00] size=[18.00,6.00,18.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- wire_black: V=36 F=20 WT=ok NM=0 B=0 g=0 vol=19946.615 bbox=[-160.00,40.57,95.50]..[160.00,49.43,104.50] size=[320.00,8.86,9.00]
+  tags: bottom(1) side(18) top(1)
+- wire_blue: V=36 F=20 WT=ok NM=0 B=0 g=0 vol=19946.615 bbox=[-160.00,40.57,82.50]..[160.00,49.43,91.50] size=[320.00,8.86,9.00]
+  tags: bottom(1) side(18) top(1)
+- wire_brown: V=36 F=20 WT=ok NM=0 B=0 g=0 vol=19946.615 bbox=[-160.00,40.57,108.50]..[160.00,49.43,117.50] size=[320.00,8.86,9.00]
+  tags: bottom(1) side(18) top(1)
+- wire_earth: V=36 F=20 WT=ok NM=0 B=0 g=0 vol=19946.615 bbox=[-160.00,40.57,69.50]..[160.00,49.43,78.50] size=[320.00,8.86,9.00]
+  tags: bottom(1) side(18) top(1)
+diff: +backplate (vol=5779968.000); +contactor (vol=462000.000); +din_rail_low (vol=218400.000); +din_rail_mid (vol=218400.000); +din_rail_top (vol=218400.000); +duct_mid (vol=216000.000); +duct_upper (vol=216000.000); +earth_bar (vol=63360.000); +enclosure (vol=16417856.000); +mccb_body (vol=756000.000); +mccb_handle (vol=12096.000); +neutral_bar (vol=63360.000); +overload_relay (vol=406000.000); +reactor (vol=574000.000); +reactor_coil (vol=14000.000); +relay_0 (vol=229320.000); +relay_1 (vol=229320.000); +relay_2 (vol=229320.000); +relay_3 (vol=251160.000); +smps (vol=490000.000); +terminal_0 (vol=35880.000); +terminal_1 (vol=35880.000); +terminal_10 (vol=35880.000); +terminal_11 (vol=35880.000); +terminal_12 (vol=35880.000); +terminal_13 (vol=35880.000); +terminal_14 (vol=35880.000); +terminal_15 (vol=35880.000); +terminal_2 (vol=35880.000); +terminal_3 (vol=35880.000); +terminal_4 (vol=35880.000); +terminal_5 (vol=35880.000); +terminal_6 (vol=35880.000); +terminal_7 (vol=35880.000); +terminal_8 (vol=35880.000); +terminal_9 (vol=35880.000); +transformer (vol=644000.000); +transformer_label (vol=6864.000); +vfd_body (vol=1372000.000); +vfd_display (vol=34944.000); +vfd_keypad (vol=1944.000); +wire_black (vol=19946.615); +wire_blue (vol=19946.615); +wire_brown (vol=19946.615); +wire_earth (vol=19946.615)

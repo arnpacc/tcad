@@ -1,0 +1,44 @@
+{
+  "index": 610,
+  "slug": "panel_assembled_kit_residential",
+  "folder": "610_panel_assembled_kit_residential",
+  "title_fa": "تابلو برق کامل مسکونی مونتاژشده با سرج‌ارستر، محافظ جان، هشت کلید مینیاتوری، کنتور انرژی، ترمینال و سیم‌کشی",
+  "title_en": "Assembled Residential Consumer Unit SPD RCCB MCBs Energy Meter Terminals Wiring",
+  "category": "Electrical Panels",
+  "family": "panel_assembled_kit",
+  "material": "grey_plastic",
+  "params": {
+    "kind": "residential"
+  },
+  "description_fa": "تابلوی مسکونی مونتاژشده مطابق نمونه‌های واقعی: محفظه فلزی روشن با درب شیشه‌ای، بک‌پلیت گالوانیزه، دو ریل دین، کلید اصلی، محافظ جان، هشت کلید مینیاتوری، سرج‌ارستر، کنتور انرژی ماژولار، ترمینال‌های خاکستری و آبی، داکت‌های شیاردار، شینه‌های نول و ارت، گلندها، سیم‌کشی منظم رنگی و برچسب‌ها.",
+  "source": "panel_assembled_kit_residential.sculta",
+  "units": "mm",
+  "outputs": {
+    "glb": "panel_assembled_kit_residential.glb",
+    "stl": "panel_assembled_kit_residential.stl",
+    "obj": "panel_assembled_kit_residential.obj",
+    "3mf": "panel_assembled_kit_residential.3mf",
+    "step": "panel_assembled_kit_residential.step",
+    "png": "panel_assembled_kit_residential.png",
+    "svg": "panel_assembled_kit_residential.svg"
+  },
+  "complete": true,
+  "seconds": 0.62,
+  "observation": {
+    "vertices": 536,
+    "faces": 390,
+    "watertight": "ok",
+    "nonmanifold": 0,
+    "boundary": 0,
+    "genus": 0,
+    "volume_mm3": 11538961.152,
+    "bbox_min": "-210.00,-80.00,0.00",
+    "bbox_max": "210.00,80.00,620.00",
+    "size_mm": [
+      420.0,
+      160.0,
+      620.0
+    ],
+    "parts": 52
+  }
+}

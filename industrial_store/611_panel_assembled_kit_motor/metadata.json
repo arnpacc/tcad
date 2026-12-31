@@ -1,0 +1,44 @@
+{
+  "index": 611,
+  "slug": "panel_assembled_kit_motor",
+  "folder": "611_panel_assembled_kit_motor",
+  "title_fa": "تابلو برق کامل موتوری مونتاژشده با درایو فرکانس، کلید کامپکت، کنتاکتور، بی‌متال، رله‌ها، منبع تغذیه و سیم‌کشی",
+  "title_en": "Assembled Motor Control Panel MCCB VFD Contactor Overload Relays SMPS Reactor Transformer Wiring",
+  "category": "Electrical Panels",
+  "family": "panel_assembled_kit",
+  "material": "grey_plastic",
+  "params": {
+    "kind": "motor"
+  },
+  "description_fa": "تابلوی صنعتی موتوری مطابق نمونه‌های واقعی: محفظه فلزی صنعتی، بک‌پلیت، ریل‌های دین، کلید کامپکت، درایو فرکانس با نمایشگر و هیترسیک، کنتاکتور، بی‌متال با ولوم، رله‌های زمان، فاز و ایزولاتور، منبع تغذیه ریلی، راکتور خط و ترانسفورماتور کنترل، ردیف ترمینال‌ها، داکت‌های شیاردار، شینه‌های نول و ارت، گلندها و سیم‌کشی منظم رنگی.",
+  "source": "panel_assembled_kit_motor.sculta",
+  "units": "mm",
+  "outputs": {
+    "glb": "panel_assembled_kit_motor.glb",
+    "stl": "panel_assembled_kit_motor.stl",
+    "obj": "panel_assembled_kit_motor.obj",
+    "3mf": "panel_assembled_kit_motor.3mf",
+    "step": "panel_assembled_kit_motor.step",
+    "png": "panel_assembled_kit_motor.png",
+    "svg": "panel_assembled_kit_motor.svg"
+  },
+  "complete": true,
+  "seconds": 0.62,
+  "observation": {
+    "vertices": 480,
+    "faces": 348,
+    "watertight": "ok",
+    "nonmanifold": 0,
+    "boundary": 0,
+    "genus": 0,
+    "volume_mm3": 29778578.46,
+    "bbox_min": "-310.00,-110.00,0.00",
+    "bbox_max": "310.00,110.00,900.00",
+    "size_mm": [
+      620.0,
+      220.0,
+      900.0
+    ],
+    "parts": 45
+  }
+}
