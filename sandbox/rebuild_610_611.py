@@ -101,8 +101,8 @@ def build_610() -> str:
     # - door opens to the front (-Y)!
     emit_instance(lines, "enc", "394_panel_enclosure_500x600", move=(0, 0, 0), rot=(0, 0, 180), skip_parts={"din_rail"})
 
-    # Mounting plate / backplate
-    emit_instance(lines, "plate", "571_panel_mounting_plate_400x500", move=(0, 96, 300), rot=(90, 0, 0))
+    # Mounting plate / backplate (seated flush inside back wall y=105)
+    emit_instance(lines, "plate", "571_panel_mounting_plate_400x500", move=(0, 74, 300), rot=(90, 0, 0))
 
     # Three DIN rails (360mm segment from library)
     for tag, z in [("top", 470), ("mid", 300), ("low", 145)]:
@@ -145,8 +145,8 @@ def build_611() -> str:
     # Enclosure: 395_panel_enclosure_800x1000 (rotated 180° around Z so open front faces -Y)
     emit_instance(lines, "enc", "395_panel_enclosure_800x1000", move=(0, 0, 0), rot=(0, 0, 180), skip_parts={"din_rail"})
 
-    # Mounting plate
-    emit_instance(lines, "plate", "572_panel_mounting_plate_600x800", move=(0, 132, 500), rot=(90, 0, 0))
+    # Mounting plate (seated flush inside back wall y=145)
+    emit_instance(lines, "plate", "572_panel_mounting_plate_600x800", move=(0, 114, 500), rot=(90, 0, 0))
 
     # Three DIN rails (528mm segment from library)
     for tag, z in [("top", 780), ("mid", 520), ("low", 240)]:
