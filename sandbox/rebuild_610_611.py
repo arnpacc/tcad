@@ -124,9 +124,8 @@ def build_610() -> str:
         x = -90 + i * 16
         emit_instance(lines, f"term_{i}", "340_elec_terminal_block_2p5", move=(x, 64, 120))
 
-    # Neutral/Earth bar
-    emit_instance(lines, "n_bar", "417_panel_neutral_earth_bar_12way", move=(-60, 74, 72))
-    emit_instance(lines, "e_bar", "417_panel_neutral_earth_bar_12way", move=(80, 74, 72))
+    # Neutral/Earth bar centered on the bottom floor of the enclosure (fits cleanly inside 500mm width)
+    emit_instance(lines, "n_bar", "417_panel_neutral_earth_bar_12way", move=(0, 10, 5))
 
     # Wire ducts (short horizontal runs)
     emit_instance(lines, "duct_top", "382_elec_wire_duct_25x40x300", move=(0, 70, 540))
